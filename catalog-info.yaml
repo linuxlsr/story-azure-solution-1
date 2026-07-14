@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: story-azure-solution-1
+  description: >
+    Build and deploy a complete IaC, Kubernetes-based Flask app/site in Azure.
+  annotations:
+    github.com/project-slug: linuxlsr/story-azure-solution-1
+  tags:
+    - azure
+    - kubernetes
+    - terraform
+spec:
+  type: service
+  lifecycle: experimental
+  owner: user:linuxlsr
