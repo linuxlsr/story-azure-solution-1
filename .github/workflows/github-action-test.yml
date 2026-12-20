@@ -19,23 +19,23 @@ jobs:
 
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
 
       - name: Azure Login
-        uses: Azure/login@v1
+        uses: Azure/login@v3
         with:
           creds: '{"clientId":"${{ secrets.CLIENT_ID }}","clientSecret":"${{ secrets.CLIENT_SECRET }}","subscriptionId":"${{ secrets.SUBSCRIPTION_ID }}","tenantId":"${{ secrets.TENANT_ID }}"}'
           enable-AzPSSession: true
 
       - name: Terraform Init
-        uses: hashicorp/setup-terraform@v1
+        uses: hashicorp/setup-terraform@v4
         with:
           tf_actions_binary: 'terraform'
           tf_actions_subcommand: 'init'
           tf_actions_working_dir: './terraform'
 
       - name: Terraform Validate
-        uses: hashicorp/setup-terraform@v1
+        uses: hashicorp/setup-terraform@v4
         with:
           tf_actions_subcommand: 'validate'
           tf_actions_working_dir: './terraform'
